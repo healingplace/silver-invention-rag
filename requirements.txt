@@ -1,0 +1,47 @@
+# Core dependencies
+python-dotenv==1.0.0
+
+# FastAPI and API dependencies
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+starlette>=0.37.0
+python-multipart>=0.0.6  # Required for file uploads in FastAPI
+
+# Embeddings and Vector Search
+sentence-transformers>=2.3.0
+chromadb>=0.5.0
+numpy>=2.0.0  # Updated for Python 3.13 compatibility (has pre-built wheels)
+
+# Document processing
+PyPDF2>=3.0.1
+python-docx>=0.8.11
+markdown>=3.5.1
+
+# Optional: For Pinecone cloud vector store
+# pinecone-client==2.2.4
+
+# Optional: For OpenAI integrations
+# openai==1.3.0
+
+# Optional: For cross-encoder reranking
+# (installed via sentence-transformers)
+
+# Optional: For Azure integrations
+# azure-identity==1.14.0
+# azure-storage-blob==12.19.0
+# azure-cosmos==4.5.0
+
+# Development and testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1
+
+# Monitoring and Logging
+python-json-logger==2.0.7
+
+# Utilities
+click==8.1.7
+tqdm==4.66.1

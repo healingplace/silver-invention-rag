@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  rag-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      - VECTOR_STORE_TYPE=chroma
+      - USE_LOCAL_EMBEDDINGS=true
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+      - DEBUG=false
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    volumes:
+      - ./chroma_data:/app/chroma_data
+      - ./documents:/app/documents
+    networks:
+      - rag-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  # Optional: PostgreSQL for future document store integration
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: rag-postgres
+  #   environment:
+  #     POSTGRES_USER: rag_user
+  #     POSTGRES_PASSWORD: rag_password
+  #     POSTGRES_DB: rag_db
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - rag-network
+  #   ports:
+  #     - "5432:5432"
+
+networks:
+  rag-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
